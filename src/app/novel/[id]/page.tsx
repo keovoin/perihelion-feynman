@@ -71,7 +71,7 @@ export default async function NovelDetailPage({ params }: { params: { id: string
                 <section className="chapter-list-section">
                     <h2>Table of Contents</h2>
                     <div className="chapter-grid">
-                        {novel.chapters.map((chapter) => (
+                        {novel.chapters.map((chapter: { id: string, title: string | null, chapterNumber: number }) => (
                             <Link
                                 href={`/reader/${novel.id}?chapter=${chapter.id}`}
                                 key={chapter.id}

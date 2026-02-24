@@ -4,58 +4,58 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 
 export default async function AdminDashboard() {
-    const session = await getSession()
-    if (!session || session.role !== 'ADMIN') {
-        redirect('/login')
-    }
+  const session = await getSession()
+  if (!session || session.role !== 'ADMIN') {
+    redirect('/login')
+  }
 
-    const novels = await prisma.novel.findMany({
-        orderBy: { createdAt: 'desc' },
-        include: { _count: { select: { chapters: true } } }
-    })
+  const novels = await prisma.novel.findMany({
+    orderBy: { createdAt: 'desc' },
+    include: { _count: { select: { chapters: true } } }
+  })
 
-    return (
-        <div className="admin-layout">
-            <header className="admin-header">
-                <div className="header-content">
-                    <h1>Admin Dashboard</h1>
-                    <nav>
-                        <Link href="/" className="nav-link">View Site</Link>
-                        <a href="/api/auth/logout" className="nav-link logout">Logout</a>
-                    </nav>
+  return (
+    <div className="admin-layout">
+      <header className="admin-header">
+        <div className="header-content">
+          <h1>Admin Dashboard</h1>
+          <nav>
+            <Link href="/" className="nav-link">View Site</Link>
+            <a href="/api/auth/logout" className="nav-link logout">Logout</a>
+          </nav>
+        </div>
+      </header>
+
+      <main className="admin-main">
+        <div className="dashboard-header">
+          <h2>Novels Library</h2>
+          <Link href="/admin/upload" className="btn-primary">
+            + Upload Novel
+          </Link>
+        </div>
+
+        <div className="novels-grid">
+          {novels.length === 0 ? (
+            <div className="empty-state">No novels uploaded yet.</div>
+          ) : (
+            novels.map((novel: { id: string, title: string, _count: { chapters: number } }) => (
+              <div key={novel.id} className="novel-card">
+                <div className="novel-info">
+                  <h3>{novel.title}</h3>
+                  <p className="chapter-count">{novel._count.chapters} chapters</p>
                 </div>
-            </header>
-
-            <main className="admin-main">
-                <div className="dashboard-header">
-                    <h2>Novels Library</h2>
-                    <Link href="/admin/upload" className="btn-primary">
-                        + Upload Novel
-                    </Link>
+                <div className="novel-actions">
+                  <Link href={`/admin/novel/${novel.id}`} className="btn-secondary">
+                    Manage
+                  </Link>
                 </div>
+              </div>
+            ))
+          )}
+        </div>
+      </main>
 
-                <div className="novels-grid">
-                    {novels.length === 0 ? (
-                        <div className="empty-state">No novels uploaded yet.</div>
-                    ) : (
-                        novels.map(novel => (
-                            <div key={novel.id} className="novel-card">
-                                <div className="novel-info">
-                                    <h3>{novel.title}</h3>
-                                    <p className="chapter-count">{novel._count.chapters} chapters</p>
-                                </div>
-                                <div className="novel-actions">
-                                    <Link href={`/admin/novel/${novel.id}`} className="btn-secondary">
-                                        Manage
-                                    </Link>
-                                </div>
-                            </div>
-                        ))
-                    )}
-                </div>
-            </main>
-
-            <style>{`
+      <style>{`
         .admin-layout {
           min-height: 100vh;
           background-color: #f8fafc;
@@ -186,6 +186,6 @@ export default async function AdminDashboard() {
           font-size: 1.125rem;
         }
       `}</style>
-        </div>
-    )
+    </div>
+  )
 }

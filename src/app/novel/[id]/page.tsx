@@ -1,8 +1,9 @@
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 
-export default async function NovelDetailPage({ params }: { params: { id: string } }) {
+export default async function NovelDetailPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
 
     const novel = await prisma.novel.findUnique({
@@ -36,7 +37,7 @@ export default async function NovelDetailPage({ params }: { params: { id: string
                 <div className="hero-section">
                     <div className="cover-container">
                         {novel.coverImageUrl ? (
-                            <img src={novel.coverImageUrl} alt={novel.title} className="cover-img" />
+                            <Image src={novel.coverImageUrl} alt={novel.title} className="cover-img" fill unoptimized />
                         ) : (
                             <div className="cover-placeholder">
                                 <span>{novel.title.charAt(0)}</span>

@@ -21,7 +21,9 @@ export default async function AdminDashboard() {
           <h1>Admin Dashboard</h1>
           <nav>
             <Link href="/" className="nav-link">View Site</Link>
-            <a href="/api/auth/logout" className="nav-link logout">Logout</a>
+            <form action="/api/auth/logout" method="POST" style={{ display: 'inline' }}>
+              <button type="submit" className="nav-link logout logout-btn">Logout</button>
+            </form>
           </nav>
         </div>
       </header>
@@ -100,6 +102,15 @@ export default async function AdminDashboard() {
 
         .logout {
           color: #ef4444;
+        }
+
+        .logout-btn {
+          background: none;
+          border: none;
+          padding: 0;
+          cursor: pointer;
+          font-size: inherit;
+          font-family: inherit;
         }
 
         .admin-main {

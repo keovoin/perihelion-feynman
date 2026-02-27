@@ -1,8 +1,19 @@
-export default function LoginPage() {
+export default async function LoginPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ error?: string }>
+}) {
+    const { error } = await searchParams
+
     return (
         <div className="login-container">
             <div className="login-card">
                 <h1>Admin Login</h1>
+                {error && (
+                    <div className="error-banner" role="alert">
+                        {decodeURIComponent(error)}
+                    </div>
+                )}
                 <form action="/api/auth/login" method="POST" className="login-form">
                     <div className="input-group">
                         <label htmlFor="username">Username</label>
@@ -44,6 +55,17 @@ export default function LoginPage() {
           margin-bottom: 2rem;
           font-weight: 600;
           letter-spacing: 0.5px;
+        }
+
+        .error-banner {
+          background: rgba(239, 68, 68, 0.15);
+          border: 1px solid rgba(239, 68, 68, 0.4);
+          color: #fca5a5;
+          padding: 0.75rem 1rem;
+          border-radius: 0.5rem;
+          font-size: 0.875rem;
+          margin-bottom: 1.5rem;
+          text-align: center;
         }
 
         .login-form {

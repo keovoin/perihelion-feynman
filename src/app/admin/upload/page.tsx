@@ -29,8 +29,8 @@ export default function UploadPage() {
 
             router.push('/admin')
             router.refresh()
-        } catch (err: any) {
-            setError(err.message)
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : 'Upload failed')
             setLoading(false)
         }
     }
@@ -73,7 +73,7 @@ export default function UploadPage() {
                             required
                         />
                         <p className="help-text">
-                            Upload a single file containing all chapters. The system will attempt to split it by looking for headings like "Chapter X".
+                            Upload a single file containing all chapters.                         The system will attempt to split it by looking for headings like &quot;Chapter X&quot;.
                         </p>
                     </div>
 

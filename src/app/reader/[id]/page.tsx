@@ -6,8 +6,8 @@ export default async function ReaderPage({
     params,
     searchParams
 }: {
-    params: { id: string },
-    searchParams: { chapter?: string }
+    params: Promise<{ id: string }>,
+    searchParams: Promise<{ chapter?: string }>
 }) {
     const { id } = await params;
     const { chapter: chapterId } = await searchParams;

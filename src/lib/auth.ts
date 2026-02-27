@@ -3,19 +3,26 @@ import { cookies } from 'next/headers'
 
 const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-key-change-in-prod'
 
+function getJwtSecret(): string {
+    if (!process.env.JWT_SECRET && process.env.NODE_ENV === 'production') {
+        throw new Error('JWT_SECRET environment variable is required in production')
+    }
+    return JWT_SECRET
+}
+
 export interface SessionPayload {
     userId: string
     role: 'USER' | 'ADMIN'
 }
 
 export async function signToken(payload: SessionPayload) {
-    return jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' })
+    return jwt.sign(payload, getJwtSecret(), { expiresIn: '7d' })
 }
 
 export async function verifyToken(token: string): Promise<SessionPayload | null> {
     try {
-        return jwt.verify(token, JWT_SECRET) as SessionPayload
-    } catch (error) {
+        return jwt.verify(token, getJwtSecret()) as SessionPayload
+    } catch {
         return null
     }
 }

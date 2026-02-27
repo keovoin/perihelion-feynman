@@ -22,8 +22,6 @@ export default function ReaderClient({ initialChapter, novelId, novelTitle }: Re
     const [chapters, setChapters] = useState<Chapter[]>([initialChapter])
     const [loading, setLoading] = useState(false)
     const [hasMore, setHasMore] = useState(true)
-    const [currentChapterTitle, setCurrentChapterTitle] = useState(initialChapter.title)
-
     const { ref, inView } = useInView({
         rootMargin: '400px', // Trigger load before they hit the very bottom
     })
@@ -103,7 +101,7 @@ export default function ReaderClient({ initialChapter, novelId, novelTitle }: Re
 
                 {!hasMore && chapters.length > 0 && (
                     <div className="end-of-novel">
-                        <h3>You've reached the end!</h3>
+                        <h3>You&apos;ve reached the end!</h3>
                         <p>Thanks for reading.</p>
                         <Link href="/" className="btn-home">Return Home</Link>
                     </div>

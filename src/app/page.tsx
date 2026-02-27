@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
+import Image from 'next/image'
 import { getSession } from '@/lib/auth'
 
 export default async function Home() {
@@ -10,12 +11,12 @@ export default async function Home() {
   })
 
   // We fetch bookmarks mapping if user is logged in
-  let bookmarkMap: Record<string, string> = {}
+  const bookmarkMap: Record<string, string> = {}
   if (session) {
     const marks = await prisma.bookmark.findMany({
       where: { userId: session.userId }
     })
-    marks.forEach(m => {
+    marks.forEach((m: { novelId: string; chapterId: string }) => {
       bookmarkMap[m.novelId] = m.chapterId
     })
   }
@@ -51,7 +52,7 @@ export default async function Home() {
                 <div className="glass-icon">📚</div>
               </div>
             ) : (
-              novels.map(novel => {
+              novels.map((novel: { id: string; title: string; coverImageUrl: string | null; summary: string | null; _count: { chapters: number } }) => {
                 const bookmarkedChapterId = bookmarkMap[novel.id]
                 const href = bookmarkedChapterId ? `/reader/${novel.id}?chapter=${bookmarkedChapterId}` : `/novel/${novel.id}`
 
@@ -60,7 +61,7 @@ export default async function Home() {
                     <article className="novel-card user-card">
                       <div className="cover-wrapper">
                         {novel.coverImageUrl ? (
-                          <img src={novel.coverImageUrl} alt={novel.title} className="cover-img" />
+                          <Image src={novel.coverImageUrl} alt={novel.title} className="cover-img" fill unoptimized />
                         ) : (
                           <div className="cover-placeholder">
                             <span>{novel.title.charAt(0)}</span>

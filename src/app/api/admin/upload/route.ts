@@ -53,9 +53,7 @@ export async function POST(request: Request) {
         } else {
             // splitContent will look like:
             // ["intro text", "Chapter 1 title", "chapter 1 content", "Chapter 2 title", "chapter 2 content"]
-            let contentIndex = splitContent[0].trim() ? 0 : 1;
-
-            if (splitContent[0].trim()) {
+        if (splitContent[0].trim()) {
                 chapters.push({ title: 'Prologue', content: splitContent[0].trim() })
             }
 
@@ -86,8 +84,9 @@ export async function POST(request: Request) {
 
         return NextResponse.json({ success: true, novelId: novel.id, chapterCount: chapters.length })
 
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Upload Error:', error)
-        return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 })
+        const message = error instanceof Error ? error.message : 'Internal Server Error'
+        return NextResponse.json({ error: message }, { status: 500 })
     }
 }
